@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2118">
+<title>Bandura Restobar · Carta / Menu</title>
+<meta name="description" content="Carta de Bandura Restobar. Cocina fusión, alma peruana. Concepción, Chile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2118;
+  --bg-2:#14291e;
+  --line:rgba(201,169,106,.22);
+  --gold:#c9a96a;
+  --gold-soft:#e2cb9a;
+  --cream:#f2ead8;
+  --muted:#a9b6a8;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --top:58px;
+  --nav:50px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(1200px 520px at 50% -120px,#1d3a2a 0,transparent 70%);
+  background-repeat:no-repeat;
+  color:var(--cream);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* Top bar */
+.topbar{
+  position:sticky;top:0;z-index:30;height:var(--top);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+  background:rgba(15,33,24,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.mini{display:flex;align-items:center;gap:10px}
+.mini svg{width:34px;height:34px}
+.mini span{font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.14em;color:var(--gold-soft)}
+
+.lang{position:relative}
+.lang-btn{
+  display:flex;align-items:center;gap:8px;
+  height:38px;padding:0 14px;border:1px solid var(--gold);border-radius:999px;
+  color:var(--gold-soft);font-size:.9rem;font-weight:500;
+  transition:background .2s;
+}
+.lang-btn:hover{background:rgba(201,169,106,.12)}
+.lang-btn svg{width:18px;height:18px;flex:none}
+.lang-btn .chev{width:12px;height:12px;transition:transform .2s}
+.lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:170px;
+  background:var(--bg-2);border:1px solid var(--line);border-radius:14px;
+  padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  display:none;
+}
+.lang-menu.open{display:block}
+.lang-menu button{
+  display:flex;width:100%;align-items:center;justify-content:space-between;
+  padding:11px 12px;border-radius:9px;font-size:.98rem;text-align:left;
+}
+.lang-menu button:hover{background:rgba(201,169,106,.12)}
+.lang-menu button[aria-checked="true"]{color:var(--gold-soft)}
+.lang-menu .tick{width:16px;height:16px;opacity:0}
+.lang-menu button[aria-checked="true"] .tick{opacity:1}
+
+/* Hero */
+.hero{text-align:center;padding:44px 20px 30px}
+.hero .logo{width:112px;height:112px;margin:0 auto 18px;display:block}
+.hero h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,9vw,3.6rem);
+  letter-spacing:.2em;padding-left:.2em;line-height:1;color:var(--gold-soft);
+}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--cream);margin-top:14px}
+.hero .sub2{color:var(--muted);font-size:.95rem;margin-top:4px}
+.hero .rule{width:64px;height:1px;background:var(--gold);margin:24px auto 0}
+
+/* Section nav */
+.nav{
+  position:sticky;top:var(--top);z-index:20;height:var(--nav);
+  background:rgba(15,33,24,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  display:flex;gap:6px;overflow-x:auto;height:100%;align-items:center;
+  padding:0 12px;scrollbar-width:none;max-width:1040px;margin:0 auto;
+}
+.nav-in::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:7px 14px;border-radius:999px;font-size:.9rem;color:var(--muted);
+  white-space:nowrap;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s;
+}
+.chip:hover{color:var(--cream)}
+.chip.active{color:var(--bg);background:var(--gold);font-weight:500}
+
+/* Menu */
+main{max-width:1040px;margin:0 auto;padding:8px 20px 20px}
+section.cat{padding-top:44px;scroll-margin-top:calc(var(--top) + var(--nav) + 4px)}
+.cat h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,6vw,2.5rem);
+  color:var(--gold-soft);line-height:1.1;
+  display:flex;align-items:center;gap:16px;
+}
+.cat h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cat .note{color:var(--muted);font-size:.92rem;margin-top:10px;max-width:60ch}
+ul.items{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr;column-gap:56px}
+@media(min-width:800px){ul.items{grid-template-columns:1fr 1fr}}
+.item{padding:14px 0;border-bottom:1px solid rgba(201,169,106,.12);break-inside:avoid}
+.row{display:flex;align-items:baseline;gap:10px}
+.row h3{
+  font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.2;color:var(--cream);
+}
+.dots{flex:1;border-bottom:1px dotted rgba(201,169,106,.45);transform:translateY(-4px);min-width:12px}
+.price{color:var(--gold-soft);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prices{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.pv i{font-style:normal;color:var(--muted);font-size:.85rem;margin-right:6px}
+.badge{
+  display:inline-block;vertical-align:middle;margin-left:10px;padding:1px 9px;
+  font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--bg);background:var(--gold);
+  border-radius:999px;letter-spacing:.02em;transform:translateY(-2px);
+}
+.d{color:var(--muted);font-size:.93rem;margin-top:4px;max-width:58ch}
+.q{font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:1.05rem;margin-top:5px}
+
+/* Footer */
+footer{
+  margin-top:70px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,transparent,#0b1a12);
+  padding:46px 20px calc(36px + env(safe-area-inset-bottom));text-align:center;
+}
+footer .logo{width:68px;height:68px;margin:0 auto 12px;display:block}
+footer h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;color:var(--gold-soft);letter-spacing:.16em;padding-left:.16em}
+footer .tag{font-style:italic;font-family:var(--serif);font-size:1.15rem;margin-top:4px}
+.addr{margin-top:22px;color:var(--cream)}
+.addr small{display:block;color:var(--muted);font-size:.88rem;margin-bottom:3px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;
+  border:1px solid var(--gold);color:var(--gold-soft);font-weight:500;font-size:.96rem;transition:background .2s,color .2s;
+}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.btn svg{width:20px;height:20px}
+.legal{color:var(--muted);font-size:.82rem;margin-top:30px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#1b3727" stroke="#c9a96a" stroke-width="2"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a96a" stroke-width=".8" opacity=".7"/>
+    <path d="M32 33V50C32 62 40 68 50 68C60 68 68 62 68 50V33" fill="none" stroke="#c9a96a" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M50 40V76" fill="none" stroke="#c9a96a" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M40 22H60L50 35Z" fill="#1b3727" stroke="#c9a96a" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="54" cy="25.5" r="2.2" fill="#c9a96a"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="mini" href="#top" aria-label="Bandura Restobar">
+    <svg><use href="#mark"/></svg>
+    <span>BANDURA</span>
+  </a>
+  <div class="lang">
+    <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
+      <span id="langCur">Español</span>
+      <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg>
+    </button>
+    <div class="lang-menu" id="langMenu" role="menu">
+      <button role="menuitemradio" data-lang="es" aria-checked="true">Español
+        <svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button>
+      <button role="menuitemradio" data-lang="en" aria-checked="false">English
+        <svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <svg class="logo" role="img" aria-label="Bandura Restobar"><use href="#mark"/></svg>
+  <h1>BANDURA</h1>
+  <p class="sub" data-t="tagline"></p>
+  <p class="sub2" data-t="kind"></p>
+  <div class="rule"></div>
+</div>
+
+<nav class="nav" aria-label="Menu"><div class="nav-in" id="chips"></div></nav>
+
+<main id="menu"></main>
+
+<footer>
+  <svg class="logo" aria-hidden="true"><use href="#mark"/></svg>
+  <h2>BANDURA</h2>
+  <p class="tag" data-t="tagline"></p>
+  <p class="addr"><small data-t="visit"></small>Camino Nonguén 2237, Concepción</p>
+  <div class="actions">
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&query=Camino%20Nongu%C3%A9n%202237%2C%20Concepci%C3%B3n%2C%20Chile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+      <span data-t="directions"></span>
+    </a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/bandurarestobar/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+      <span>@bandurarestobar</span>
+    </a>
+  </div>
+  <p class="legal" data-t="legal"></p>
+</footer>
+
+<script>
+/* ---------- Textos de la interfaz ---------- */
+const UI = {
+  es:{ langName:"Español", tagline:"Cocina fusión, alma peruana", kind:"Restobar y coctelería",
+       visit:"Visítanos", directions:"Cómo llegar", nuevo:"Nuevo",
+       legal:"Valores en pesos chilenos (CLP)." },
+  en:{ langName:"English", tagline:"Fusion cuisine, Peruvian soul", kind:"Restobar & cocktails",
+       visit:"Visit us", directions:"Get directions", nuevo:"New",
+       legal:"Prices in Chilean pesos (CLP)." }
+};
+
+/* ---------- Datos de la carta ----------
+   I(nombreES, nombreEN | 0 = igual, descES, descEN, precio, opciones)
+   precio: "14.500"  o  [[etiquetaES, etiquetaEN, "valor"], ...]
+   opciones: {nuevo:true, q:[fraseES, fraseEN]}                              */
+const I=(n,ne,d,de,p,o={})=>Object.assign({n,ne:ne||n,d,de,p},o);
+
+const MENU=[
+{id:"frias",es:"Entradas frías",en:"Cold starters",items:[
+ I("Causa Limeña",0,"Masa a base de papa amarilla rellena con pollo y palta, saborizada con especias peruanas.","Yellow potato terrine filled with chicken and avocado, seasoned with Peruvian spices.","9.900"),
+ I("Causa de Camarones y Jaibas","Shrimp & Crab Causa","Masa a base de papa amarilla rellena con camarones y pulpa de jaiba, saborizada con especias peruanas.","Yellow potato terrine filled with shrimp and crab meat, seasoned with Peruvian spices.","14.500"),
+ I("Pulpo al Olivo","Octopus in Olive Sauce","Láminas de pulpo aliñadas con limón, orégano y sal, bañadas con salsa de aceituna.","Sliced octopus dressed with lime, oregano and salt, topped with olive sauce.","14.500"),
+ I("Ensalada Mixta","Mixed Salad","Lechuga, tomate, palta y palmito.","Lettuce, tomato, avocado and hearts of palm.","6.000"),
+ I("Ensalada del Chef","Chef's Salad","Lechuga, tomate, palta, palmito, jamón, queso, aceituna y alcachofa.","Lettuce, tomato, avocado, hearts of palm, ham, cheese, olives and artichoke.","8.500")
+]},
+{id:"calientes",es:"Entradas calientes",en:"Hot starters",items:[
+ I("Camarones al Panko","Panko Shrimp","Camarones apanados con huevo y harina, fritos y aliñados con especias peruanas, con salsa tártara.","Breaded shrimp, fried and seasoned with Peruvian spices, served with tartar sauce.","14.500"),
+ I("Chicharrón de Pollo","Chicken Chicharrón","Finos trozos de pollo apanados con huevo y harina, fritos, acompañados de yuca y salsa tártara.","Fine strips of breaded chicken, fried, served with cassava and tartar sauce.","10.900"),
+ I("Chicharrón de Pescado","Fish Chicharrón","Finos trozos de pescado apanados con huevo y harina, fritos, acompañados de yuca y salsa tártara.","Fine pieces of breaded fish, fried, served with cassava and tartar sauce.","12.000"),
+ I("Chicharrón de Calamar","Squid Chicharrón","Aros de calamar apanados con huevo y harina, fritos, acompañados de yuca y salsa tártara.","Breaded squid rings, fried, served with cassava and tartar sauce.","11.500"),
+ I("Camarones Bandura",0,"Camarones enrollados con pollo, fritos, bañados en salsa agridulce, con yucas fritas.","Shrimp rolled with chicken, fried, in sweet and sour sauce, with fried cassava.","13.500")
+]},
+{id:"ceviches",es:"Ceviches y tiraditos",en:"Ceviches & tiraditos",items:[
+ I("Ceviche Mixto","Mixed Ceviche","Pescado, láminas de pulpo, camarones, machas y calamar, aliñados con limón peruano, leche de tigre y especias peruanas.","Fish, sliced octopus, shrimp, clams and squid, dressed with Peruvian lime, leche de tigre and Peruvian spices.","16.000"),
+ I("Ceviche Bandura",0,"Pescado, láminas de pulpo, calamar, camarones, machas, ostiones y pinzas de jaiba, aliñados con limón peruano, salsa de rocoto y leche de tigre, con choclo, camote y el secreto del chef.","Fish, sliced octopus, squid, shrimp, clams, scallops and crab claws, dressed with Peruvian lime, rocoto sauce and leche de tigre, with corn, sweet potato and the chef's secret.","18.500"),
+ I("Ceviche Palteado","Avocado Ceviche","Cubos de salmón, palta y camarones, aliñados con limón peruano y especias peruanas.","Cubes of salmon, avocado and shrimp, dressed with Peruvian lime and Peruvian spices.","14.500"),
+ I("Ceviche de Reineta","Reineta Ceviche","Trozos de reineta aliñados con limón peruano, leche de tigre, cebolla y especias peruanas.","Pieces of reineta (Pacific pomfret) dressed with Peruvian lime, leche de tigre, onion and Peruvian spices.","13.500"),
+ I("Ceviche de Corvina","Sea Bass Ceviche","Cubos de corvina aliñados con limón peruano y especias peruanas.","Cubes of sea bass dressed with Peruvian lime and Peruvian spices.","15.500"),
+ I("Tiradito Criollo",0,"Láminas de pescado aliñadas con limón peruano, crema de ají amarillo y leche de tigre, sazonado por chef peruano.","Thin slices of fish dressed with Peruvian lime, yellow chili cream and leche de tigre, seasoned by a Peruvian chef.","14.500"),
+ I("Tiradito Natural",0,"Láminas de pescado sazonadas con limón peruano, leche de tigre y especias peruanas.","Thin slices of fish seasoned with Peruvian lime, leche de tigre and Peruvian spices.","13.500"),
+ I("Leche de Tigre",0,"Delicioso concentrado de pescado y mariscos con limón peruano, especias, secretos del chef y un toque de picante. El alma del ceviche.","A delicious concentrate of fish and seafood with Peruvian lime, spices, the chef's secrets and a hint of heat. The soul of ceviche.","8.500")
+]},
+{id:"compartir",es:"Para compartir",en:"To share",items:[
+ I("Tabla Bandura",0,"Brochetas de pescado, pollo y vacuno, chicharrón mixto, ají de gallina y lomito saltado.","Fish, chicken and beef skewers, mixed chicharrón, ají de gallina and sautéed beef.","31.990"),
+ I("Piqueo del Chef","Chef's Sampler","Pulpo al olivo, ceviche de pescado, ceviche mixto, ceviche de marisco con mostaza y cóctel de camarones.","Octopus in olive sauce, fish ceviche, mixed ceviche, seafood ceviche with mustard and shrimp cocktail.","31.990"),
+ I("Pichanga Bandura",0,"Papas fritas, carne de vacuno, pollo, jamón, queso, palta y tomate.","French fries, beef, chicken, ham, cheese, avocado and tomato.","24.990"),
+ I("Dúo Mixto","Mixed Duo","Ceviche palteado y chicharrón mixto con yuca frita y choclo peruano.","Avocado ceviche and mixed chicharrón with fried cassava and Peruvian corn.","24.900"),
+ I("Pachamanca Marina","Seafood Pachamanca","Brochetas de camarón, trozos de corvina, reineta y salmón, láminas de pulpo, calamares, camarones y ostiones bañados en salsa de huacatay, con yuca frita y salsa criolla.","Shrimp skewers, pieces of sea bass, reineta and salmon, sliced octopus, squid, shrimp and scallops in huacatay sauce, with fried cassava and salsa criolla.","31.990"),
+ I("Pulpo a la Parrilla","Grilled Octopus","300 g de pulpo aliñado con especias peruanas, con papas salteadas y verduras.","300 g of octopus seasoned with Peruvian spices, with sautéed potatoes and vegetables.","24.900",{nuevo:true}),
+ I("Chicharrones Bandura (3 personas)","Bandura Chicharrones (serves 3)","Chicharrón mixto de pescado, calamar, camarones y pulpo, con yuca frita y salsa criolla peruana de cebolla, tomate y choclo condimentados con especias peruanas.","Mixed chicharrón of fish, squid, shrimp and octopus, with fried cassava and Peruvian salsa criolla of onion, tomato and corn seasoned with Peruvian spices.","35.990")
+]},
+{id:"nuevo",es:"Lo nuevo de Bandura",en:"New at Bandura",items:[
+ I("Filete Bandura",0,"Filete relleno de pulpa de jaiba, champiñón, pimiento y queso crema, bañado en salsa huancaína.","Beef tenderloin stuffed with crab meat, mushroom, bell pepper and cream cheese, in huancaína sauce.","18.900",{nuevo:true}),
+ I("Pollo Bandura",0,"Pollo envuelto en tocino y relleno con camarones, sobre puré de papa acompañado de quinotto, bañado en salsa de perejil.","Bacon-wrapped chicken stuffed with shrimp, over mashed potatoes with quinotto, in parsley sauce.","15.990",{nuevo:true})
+]},
+{id:"fuentes",es:"Fuentes Bandura",en:"Bandura platters",note:["Todas con crocantes papas fritas y salsa a elección: huancaína, bechamel o macho.","All served over crispy fries with your choice of sauce: huancaína, béchamel or macho."],items:[
+ I("Fuente El Self",0,"Papas fritas con saltado de pollo, carne y champiñones.","Fries with sautéed chicken, beef and mushrooms.","19.500",{q:["La favorita de todos, aunque no lo admitan.","Everyone's favorite, even if they won't admit it."]}),
+ I("Fuente Condicionada",0,"Papas fritas con pollo y champiñones salteados.","Fries with sautéed chicken and mushrooms.","17.000",{q:["Te vuelve adicto en el primer bocado.","Addictive from the very first bite."]}),
+ I("Fuente Complejo Edipo",0,"Papas fritas con carne y champiñones salteados.","Fries with sautéed beef and mushrooms.","16.000",{q:["La totalidad de tu experiencia en una sola fuente de sabor y equilibrio.","Your whole experience in a single platter of flavor and balance."]}),
+ I("Fuente Dopamina",0,"Papas fritas con carne, champiñones, pollo y camarones salteados.","Fries with sautéed beef, mushrooms, chicken and shrimp.","22.500",{q:["Literalmente felicidad en cada bocado.","Literally happiness in every bite."]})
+]},
+{id:"burgers",es:"Hamburguesas",en:"Burgers",note:["Hamburguesa casera en pan brioche, acompañada de papas fritas. Agregados: hamburguesa extra $2.500 · palta o champiñón $1.500 · lechuga o tomate $700.","Homemade patty on a brioche bun, served with fries. Extras: extra patty $2.500 · avocado or mushroom $1.500 · lettuce or tomato $700."],items:[
+ I("Burger Royal",0,"Tomate, pepinillo, lechuga, tocino y huevo frito.","Tomato, pickle, lettuce, bacon and fried egg.","8.500",{q:["El equilibrio perfecto entre cuerpo, mente y placer supremo.","The perfect balance of body, mind and supreme pleasure."]}),
+ I("Burger Bandura",0,"Palta, queso cheddar o gouda, pepinillo, tocino y lechuga.","Avocado, cheddar or gouda cheese, pickle, bacon and lettuce.","9.000",{q:["El sabor del aprendizaje por observación. Cada bocado refuerza tu autoeficacia.","The taste of observational learning. Every bite strengthens your self-efficacy."]}),
+ I("Burger Freud",0,"Lechuga, tomate y queso cheddar o gouda.","Lettuce, tomato and cheddar or gouda cheese.","8.000",{q:["Placer, deseo y puro instinto en cada capa de sabor.","Pleasure, desire and pure instinct in every layer of flavor."]}),
+ I("Burger Maslow",0,"Champiñones, cebolla caramelizada, tocino, lechuga y queso cheddar o gouda.","Mushrooms, caramelized onion, bacon, lettuce and cheddar or gouda cheese.","9.500",{q:["Satisfacción garantizada: del hambre a la autorrealización.","Guaranteed satisfaction: from hunger to self-actualization."]})
+]},
+{id:"tipicos",es:"Platos típicos peruanos",en:"Peruvian classics",items:[
+ I("Ají de Gallina",0,"Pechuga de ave deshilachada en fina salsa especial de ají amarillo, crema de leche y pecanas, con arroz blanco.","Shredded chicken breast in a fine special yellow chili sauce with cream and pecans, served with white rice.","14.500"),
+ I("Chaufa de Carne","Beef Chaufa","Trozos de carne salteados con salsa de soya, arroz frito, aceite de sésamo y cebollín.","Pieces of beef sautéed with soy sauce, fried rice, sesame oil and scallions.","14.900"),
+ I("Chaufa de Pollo","Chicken Chaufa","Trozos de pollo salteados en salsa de soya y ostras, mezclados con arroz frito, aceite de sésamo y especias peruanas.","Pieces of chicken sautéed in soy and oyster sauce, mixed with fried rice, sesame oil and Peruvian spices.","11.900"),
+ I("Chaufa Tres Sabores","Three-Flavor Chaufa","Trozos de carne, pollo y camarones salteados con salsa de soya y de ostras, mezclados con arroz frito, aceite de sésamo y especias peruanas.","Beef, chicken and shrimp sautéed in soy and oyster sauce, mixed with fried rice, sesame oil and Peruvian spices.","15.900",{nuevo:true}),
+ I("Filete a lo Macho","Filete a lo Macho (beef with seafood)","Filete de vacuno a la plancha coronado con mariscos salteados en vino blanco y salsa de coral. Acompañamiento a elección.","Grilled beef tenderloin topped with seafood sautéed in white wine and coral sauce. Choice of side.","18.000"),
+ I("Lomo Saltado","Lomo Saltado (Peruvian beef stir-fry)","Trozos de filete de vacuno salteados con cebolla, tomate, salsa de soya y especias peruanas, con arroz blanco y papas fritas.","Pieces of beef tenderloin stir-fried with onion, tomato, soy sauce and Peruvian spices, served with white rice and fries.","17.000"),
+ I("Arroz con Mariscos","Seafood Rice","Salteado de mariscos en vino blanco, salsa macho y especias peruanas, mezclado con arroz cremoso al estilo peruano.","Seafood sautéed in white wine, macho sauce and Peruvian spices, mixed with creamy Peruvian-style rice.","16.000")
+]},
+{id:"aves",es:"Aves",en:"Poultry",note:["Con acompañamiento a elección (ver Agregados).","With your choice of side (see Sides)."],items:[
+ I("Pollo en Salsa de Champiñones","Chicken in Mushroom Sauce","Filete de pollo a la plancha bañado en salsa bechamel con champiñones, aromatizado con vino blanco.","Grilled chicken fillet in béchamel sauce with mushrooms, scented with white wine.","14.500"),
+ I("Cordon Bleu de Pollo","Chicken Cordon Bleu","Pollo relleno con jamón y queso, apanado en harina, huevo y panko, frito y bañado con salsa bechamel.","Chicken stuffed with ham and cheese, breaded in flour, egg and panko, fried and topped with béchamel sauce.","14.500"),
+ I("Pollo a la Plancha","Grilled Chicken","Pollo a la plancha.","Grilled chicken.","11.000"),
+ I("Pollo en Salsa de Teriyaki","Chicken Teriyaki","Pollo saltado con verduras en salsa teriyaki.","Chicken sautéed with vegetables in teriyaki sauce.","14.000"),
+ I("Pollo del Chef","Chef's Chicken","Pollo relleno de queso a la plancha, bañado en salsa huancaína con camarones.","Grilled cheese-stuffed chicken in huancaína sauce with shrimp.","14.500")
+]},
+{id:"carnes",es:"Carnes",en:"Beef",items:[
+ I("Filete a la Plancha","Grilled Tenderloin","Filete a la plancha con acompañamiento a elección.","Grilled beef tenderloin with your choice of side.","14.500"),
+ I("Filete Mar y Tierra","Surf & Turf Tenderloin","Filete de vacuno a la plancha coronado con camarones ecuatorianos, flameado con pisco en salsa de ají amarillo y estragón.","Grilled beef tenderloin topped with Ecuadorian shrimp, flambéed with pisco in yellow chili and tarragon sauce.","17.500"),
+ I("Filete Ritual",0,"Filete de vacuno a la plancha bañado en salsa demi-glace con champiñones y vino tinto.","Grilled beef tenderloin in demi-glace sauce with mushrooms and red wine.","15.900"),
+ I("Filete Genovés","Genovese Tenderloin","Filete de vacuno a la plancha montado sobre risotto, bañado con salsa al pesto y camarones.","Grilled beef tenderloin over risotto with pesto sauce and shrimp.","16.900"),
+ I("Filete Mignone",0,"Filete a la plancha en salsa pesto con alcachofas y champiñones, acompañado de ñoquis.","Grilled tenderloin in pesto sauce with artichokes and mushrooms, served with gnocchi.","15.500"),
+ I("Filete de Fantasía","Fantasy Tenderloin","Filete a la plancha con ostiones y camarones en salsa de queso azul.","Grilled tenderloin with scallops and shrimp in blue cheese sauce.","17.500"),
+ I("Delirio de un Loco","Delirio de un Loco (with Chilean abalone)","Filete a la plancha bañado en salsa huacatay con locos (abulón chileno).","Grilled tenderloin in huacatay sauce with locos (Chilean abalone).","18.000"),
+ I("Filete a la Mostaza","Mustard Tenderloin","Filete a la plancha bañado en salsa de mostaza, miel de abeja, vino blanco y sazón peruana, con papas fritas.","Grilled tenderloin in a sauce of mustard, honey, white wine and Peruvian seasoning, with fries.","15.500"),
+ I("Bistec a lo Pobre","Bistec a lo Pobre (steak with egg and fries)","Bistec con papas fritas, huevo frito y cebolla caramelizada.","Steak with fries, fried egg and caramelized onion.","14.900"),
+ I("Filete del Chef","Chef's Tenderloin","Filete de vacuno a la plancha con marisco salteado, flameado en vino blanco con salsa huacatay. Acompañamiento a elección.","Grilled beef tenderloin with sautéed seafood, flambéed in white wine with huacatay sauce. Choice of side.","17.500"),
+ I("Lomo Strogonoff",0,"Trozos de filete salteados en vino tinto con salsa demi-glace y champiñones, con risotto.","Pieces of tenderloin sautéed in red wine with demi-glace sauce and mushrooms, served with risotto.","16.500",{nuevo:true})
+]},
+{id:"pescados",es:"Pescados",en:"Fish",items:[
+ I("Reineta a la Plancha","Grilled Reineta","Reineta a la plancha.","Grilled reineta (Pacific pomfret).","13.000"),
+ I("Merluza a la Plancha","Grilled Hake","Merluza a la plancha.","Grilled hake.","13.000"),
+ I("Corvina a la Plancha","Grilled Sea Bass","Corvina a la plancha.","Grilled sea bass.","14.000"),
+ I("Salmón a la Plancha","Grilled Salmon","Salmón a la plancha.","Grilled salmon.","15.000"),
+ I("Salmón a la Mantequilla Negra","Salmon in Black Butter","Salmón a la plancha cubierto de salsa de mantequilla negra con alcaparras.","Grilled salmon covered in black butter sauce with capers.","16.000"),
+ I("Reineta Pacífico","Pacific Reineta","Reineta a la plancha con camarones bañados en salsa de coral y especias peruanas.","Grilled reineta with shrimp in coral sauce and Peruvian spices.","15.000"),
+ I("Reineta a lo Macho",0,"Reineta a la plancha con camarones salteados en vino blanco, salsa de coral y especias peruanas.","Grilled reineta with shrimp sautéed in white wine, coral sauce and Peruvian spices.","16.000"),
+ I("Corvina a lo Macho",0,"Corvina a la plancha con camarones salteados en vino blanco, salsa de coral y especias peruanas.","Grilled sea bass with shrimp sautéed in white wine, coral sauce and Peruvian spices.","17.000"),
+ I("Salmón a lo Macho",0,"Salmón a la plancha con camarones salteados en vino blanco, salsa de coral y especias peruanas.","Grilled salmon with shrimp sautéed in white wine, coral sauce and Peruvian spices.","17.000"),
+ I("Salmón Risotado","Salmon over Risotto","Salmón a la plancha sobre risotto con camarones flameados en vino blanco, salsa bechamel y champiñones.","Grilled salmon over risotto with shrimp flambéed in white wine, béchamel sauce and mushrooms.","16.900"),
+ I("Salmón Centorial",0,"Salmón a la plancha bañado en salsa huancaína con camarones y centolla.","Grilled salmon in huancaína sauce with shrimp and king crab.","17.500"),
+ I("Salmón del Chef","Chef's Salmon","Salmón a la plancha bañado en salsa de la casa con camarones y pulpo.","Grilled salmon in the house sauce with shrimp and octopus.","17.500"),
+ I("Risotto de Camarones","Shrimp Risotto","Risotto con azafrán cubierto con fina salsa de camarones, champiñones y vino blanco.","Saffron risotto covered in a fine shrimp sauce with mushrooms and white wine.","16.500")
+]},
+{id:"pastas",es:"Pastas",en:"Pasta",items:[
+ I("Fettuccine Andino","Andean Fettuccine","Fettuccine en salsa huancaína con lomo saltado.","Fettuccine in huancaína sauce with lomo saltado.","16.900"),
+ I("Fettuccine Saltado de Vacuno","Beef Stir-Fry Fettuccine","Trozos de filete de vacuno salteados con cebolla, tomate y pimiento, con un toque de soya y especias orientales.","Pieces of beef tenderloin sautéed with onion, tomato and bell pepper, with a touch of soy and oriental spices.","17.500"),
+ I("Fettuccine Tres Sabores","Three-Flavor Fettuccine","Salteado de carne, pollo y camarones en salsa de soya, tomate, cebolla y especias peruanas.","Beef, chicken and shrimp sautéed in soy sauce, tomato, onion and Peruvian spices.","17.500"),
+ I("Timbal de Mariscos","Seafood Timbale","Fettuccine con salsa de coral, láminas de pulpo, machas, camarones y calamar.","Fettuccine with coral sauce, sliced octopus, clams, shrimp and squid.","16.500")
+]},
+{id:"sopas",es:"Sopas",en:"Soups",items:[
+ I("Parihuela",0,"Mixtura de mariscos y pescado en salsa de coral y fondo de pescado.","A mix of seafood and fish in coral sauce and fish stock.","16.500"),
+ I("Chupe Peruano","Peruvian Chupe","Camarones en salsa de coral con fondo de pescado, arroz y huevo escalfado.","Shrimp in coral sauce with fish stock, rice and poached egg.","15.500"),
+ I("Caldillo de Congrio","Conger Eel Soup","Salsa de coral con camarones, yuca y congrio aromatizado con vino blanco.","Coral sauce with shrimp, cassava and conger eel scented with white wine.","14.500"),
+ I("Sudado de Pescado","Fish Sudado","Salsa de camarones con cebolla, ostiones, camarones flameados en vino blanco, pescado y especias peruanas.","Shrimp sauce with onion, scallops, shrimp flambéed in white wine, fish and Peruvian spices.","15.500"),
+ I("Dieta de Pollo","Chicken Broth","Pechuga de pollo con fideos cabello de ángel y verduras.","Chicken breast with angel hair noodles and vegetables.","12.000")
+]},
+{id:"agregados",es:"Agregados",en:"Sides",items:[
+ I("Arroz","Rice","","","2.500"),
+ I("Puré","Mashed potatoes","","","2.500"),
+ I("Papas fritas","French fries","","","3.500"),
+ I("Verduras salteadas","Sautéed vegetables","","","3.500")
+]},
+{id:"parrilladas",es:"Parrilladas",en:"Grill platters",items:[
+ I("Parrillada Bandura",0,"Lomo de vacuno, pechuga de pollo, chuleta de cerdo, chunchules, papas cocidas, longaniza y prieta, con sopaipillas y pebre.","Beef loin, chicken breast, pork chop, chunchules (tripe), boiled potatoes, longaniza sausage and blood sausage, with sopaipillas and pebre.",[["2 personas","2 people","38.000"],["3 personas","3 people","58.000"]]),
+ I("Parrillada Marina","Seafood Grill Platter","Brochetas de pescado de temporada, pulpo y saltado de mariscos (machas, calamar y camarones), ostiones parmesanos sobre una rica base de papas doradas. Incluye salsa de la casa.","Skewers of seasonal fish, octopus and sautéed seafood (clams, squid and shrimp), parmesan scallops over a base of golden potatoes. House sauce included.",[["2 personas","2 people","35.000"],["3 personas","3 people","48.000"]])
+]},
+{id:"masas",es:"Empanadas y sopaipillas",en:"Empanadas & sopaipillas",items:[
+ I("Empanada de Pino","Beef Empanada (pino)","","",[["6 unidades","6 pieces","8.000"],["Unidad","Each","1.800"]]),
+ I("Empanada de Queso","Cheese Empanada","","",[["6 unidades","6 pieces","7.500"],["Unidad","Each","1.600"]]),
+ I("Sopaipillas",0,"","",[["6 unidades","6 pieces","5.000"],["Unidad","Each","1.200"]],{nuevo:true})
+]},
+{id:"ninos",es:"Menú niños",en:"Kids' menu",items:[
+ I("Pollo a la plancha con papas fritas","Grilled chicken with fries","","","8.000"),
+ I("Bistec Junior con papas fritas","Junior steak with fries","","","10.500"),
+ I("Salchipapas",0,"","","6.500"),
+ I("Porción de papas fritas","Portion of fries","","","5.900")
+]},
+{id:"postres",es:"Postres",en:"Desserts",items:[
+ I("Suspiro Limeño",0,"Postre peruano tradicional de textura suave y sabor envolvente, preparado con leche evaporada, yemas de huevo y leche condensada. Se finaliza con un delicado merengue bañado en almíbar con un sutil toque de vino de Oporto.","Traditional Peruvian dessert with a soft texture and rich flavor, made with evaporated milk, egg yolks and condensed milk. Finished with a delicate meringue in syrup and a subtle touch of port wine.","3.900"),
+ I("Leche Asada","Baked Milk Custard","Clásico postre peruano de textura suave y cremosa, preparado con leche fresca, huevos y un toque de leche condensada. Una delicia dorada al horno que evoca tradición y dulzura en cada bocado.","Classic Peruvian dessert with a soft, creamy texture, made with fresh milk, eggs and a touch of condensed milk. A golden oven-baked delight that evokes tradition and sweetness in every bite.","4.000"),
+ I("Cheesecake de Maracuyá","Passion Fruit Cheesecake","Base crocante de masa fina, rellena con una sedosa crema de maracuyá y queso crema, coronada con una delicada salsa de maracuyá. Fresco, equilibrado y lleno de carácter tropical.","Crisp thin pastry base filled with a silky passion fruit and cream cheese filling, topped with a delicate passion fruit sauce. Fresh, balanced and full of tropical character.","3.900"),
+ I("Tiramisú",0,"Clásico postre italiano preparado con suave queso mascarpone, crema de leche batida, yemas de huevo y un toque de cacao y chocolate rallado. Una mezcla irresistible de textura cremosa y sabor delicado.","Classic Italian dessert made with soft mascarpone cheese, whipped cream, egg yolks and a touch of cocoa and grated chocolate. An irresistible blend of creamy texture and delicate flavor.","4.500"),
+ I("Crème Brûlée",0,"","","3.900")
+]}
+];
+
+/* ---------- Render ---------- */
+const $=s=>document.querySelector(s);
+let lang="es";
+try{ const s=localStorage.getItem("bandura-lang"); if(s==="es"||s==="en") lang=s; }catch(e){}
+
+function priceHTML(p){
+  if(Array.isArray(p)){
+    return '<span class="prices">'+p.map(x=>'<span class="pv price"><i>'+(lang==="es"?x[0]:x[1])+'</i>$'+x[2]+'</span>').join('')+'</span>';
+  }
+  return '<span class="price">$'+p+'</span>';
+}
+function itemHTML(it){
+  const es=lang==="es";
+  const name=es?it.n:it.ne, desc=es?it.d:it.de;
+  return '<li class="item"><div class="row"><h3>'+name+(it.nuevo?'<span class="badge">'+UI[lang].nuevo+'</span>':'')+'</h3><span class="dots"></span>'+priceHTML(it.p)+'</div>'
+    +(desc?'<p class="d">'+desc+'</p>':'')
+    +(it.q?'<p class="q">“'+(es?it.q[0]:it.q[1])+'”</p>':'')+'</li>';
+}
+function render(){
+  const es=lang==="es";
+  document.documentElement.lang=lang;
+  document.title=es?"Bandura Restobar · Carta":"Bandura Restobar · Menu";
+  $("#langCur").textContent=UI[lang].langName;
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=UI[lang][el.dataset.t]});
+  document.querySelectorAll("#langMenu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.lang===lang));
+  $("#chips").innerHTML=MENU.map(c=>'<a class="chip" href="#'+c.id+'" data-id="'+c.id+'">'+(es?c.es:c.en)+'</a>').join("");
+  $("#menu").innerHTML=MENU.map(c=>
+    '<section class="cat" id="'+c.id+'"><h2>'+(es?c.es:c.en)+'</h2>'
+    +(c.note?'<p class="note">'+(es?c.note[0]:c.note[1])+'</p>':'')
+    +'<ul class="items">'+c.items.map(itemHTML).join("")+'</ul></section>').join("");
+  observe();
+}
+
+/* ---------- Selector de idioma ---------- */
+const btn=$("#langBtn"), menu=$("#langMenu");
+function toggleMenu(open){
+  menu.classList.toggle("open",open);
+  btn.setAttribute("aria-expanded",open);
+}
+btn.addEventListener("click",e=>{e.stopPropagation();toggleMenu(!menu.classList.contains("open"))});
+menu.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-lang]"); if(!b) return;
+  lang=b.dataset.lang;
+  try{localStorage.setItem("bandura-lang",lang)}catch(err){}
+  render(); toggleMenu(false);
+});
+document.addEventListener("click",()=>toggleMenu(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){toggleMenu(false);btn.focus()}});
+
+/* ---------- Resaltar sección activa ---------- */
+let io;
+function observe(){
+  if(io) io.disconnect();
+  io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.dataset.id===en.target.id));
+      const a=document.querySelector('.chip.active'), box=$("#chips");
+      if(a) box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.clientWidth/2,behavior:"smooth"});
+    });
+  },{rootMargin:"-120px 0px -65% 0px"});
+  document.querySelectorAll("section.cat").forEach(s=>io.observe(s));
+}
+
+render();
+</script>
+</body>
+</html>
