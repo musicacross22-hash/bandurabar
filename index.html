@@ -416,10 +416,9 @@ li.sub{font-family:var(--menu);font-size:.98rem;font-weight:700;letter-spacing:.
 .hero{background:#223727}
 .hero .logo{box-shadow:none;border-radius:0}
 
-/* ===== Títulos de categoría estilo etiqueta y precios en píldora verde claro ===== */
-.cat h3 .pill{border-radius:0;border:0;box-shadow:none;background:#1f4128;color:#f6ecd3;padding:.16em 1em .22em;font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.01em;
-  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
-@media(max-width:420px){.cat h3 .pill{border-radius:0}}
+/* ===== Títulos de categoría con marco doble y precios en píldora verde claro ===== */
+.cat h3 .pill{border-radius:4px;background:#1f4128;border:0;color:#f6ecd3;box-shadow:0 0 0 1px #c9a961,0 0 0 4px #f6efe0,0 0 0 5px rgba(201,169,97,.6);padding:.14em .7em .2em;font-size:clamp(1.7rem,6.4vw,2.3rem);margin-left:5px}
+@media(max-width:420px){.cat h3 .pill{border-radius:4px}}
 .row .price{border:0;box-shadow:none;border-radius:999px;padding:.08em .7em .12em;font-size:1.12rem;background:#dfe6d3;color:#16351f}
 @media(max-width:420px){.row .price{font-size:1.02rem;padding:.06em .6em .1em}}
 
