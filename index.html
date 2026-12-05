@@ -416,6 +416,23 @@ li.sub{font-family:var(--menu);font-size:.98rem;font-weight:700;letter-spacing:.
 .hero{background:#223727}
 .hero .logo{box-shadow:none;border-radius:0}
 
+/* ===== Títulos de categoría estilo etiqueta y precios en píldora verde claro ===== */
+.cat h3 .pill{border-radius:0;border:0;box-shadow:none;background:#1f4128;color:#f6ecd3;padding:.16em 1em .22em;font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.01em;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+@media(max-width:420px){.cat h3 .pill{border-radius:0}}
+.row .price{border:0;box-shadow:none;border-radius:999px;padding:.08em .7em .12em;font-size:1.12rem;background:#dfe6d3;color:#16351f}
+@media(max-width:420px){.row .price{font-size:1.02rem;padding:.06em .6em .1em}}
+
+/* ===== Navidad en la tarjeta de reservas ===== */
+.event-card{position:relative;overflow:hidden}
+.event-card::before,.event-card::after{content:"";position:absolute;pointer-events:none;width:min(130px,28vw);aspect-ratio:4/3;opacity:.45;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23c9a961' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M2 6 C50 22 96 48 150 112'/%3E%3Cpath d='M22 13 l8 -9'/%3E%3Cpath d='M22 13 l6 8'/%3E%3Cpath d='M40 21 l9 -9'/%3E%3Cpath d='M40 21 l7 9'/%3E%3Cpath d='M58 31 l10 -8'/%3E%3Cpath d='M58 31 l7 10'/%3E%3Cpath d='M75 42 l10 -7'/%3E%3Cpath d='M75 42 l6 10'/%3E%3Cpath d='M92 55 l10 -6'/%3E%3Cpath d='M92 55 l6 10'/%3E%3Cpath d='M108 68 l10 -5'/%3E%3Cpath d='M108 68 l5 10'/%3E%3Cpath d='M122 82 l9 -4'/%3E%3Cpath d='M122 82 l5 9'/%3E%3Cg stroke='none'%3E%3Ccircle cx='68' cy='47' r='3.6' fill='%23a3222a'/%3E%3Ccircle cx='74' cy='50' r='3.2' fill='%238e1a21'/%3E%3Ccircle cx='70' cy='53' r='2.8' fill='%23b3262e'/%3E%3Ccircle cx='110' cy='81' r='3' fill='%23a3222a'/%3E%3Ccircle cx='115' cy='85' r='2.6' fill='%238e1a21'/%3E%3C/g%3E%3C/svg%3E") no-repeat top left/contain}
+.event-card::before{top:0;right:0;transform:scaleX(-1)}
+.event-card::after{bottom:0;left:0;transform:scale(1,-1);opacity:.3}
+.event-card>*{position:relative;z-index:1}
+.event-card .xmas-ev{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--gold-soft)}
+.event-card .xmas-ev::before{content:"✦";font-style:normal;font-size:.7rem;color:var(--gold)}
+
 /* ===== Toque navideño elegante (para quitarlo: borrar este bloque, los elementos "xmas-" y los textos xmas/xmasFoot) ===== */
 .hero{position:relative}
 .hero::before,.hero::after{content:"";position:absolute;top:0;width:min(230px,34vw);aspect-ratio:4/3;pointer-events:none;opacity:.6;
@@ -502,6 +519,7 @@ li.sub{font-family:var(--menu);font-size:.98rem;font-weight:700;letter-spacing:.
     <p class="k" data-t="evK"></p>
     <h2 data-t="evT"></h2>
     <p class="lead" data-t="evP"></p>
+    <p class="xmas-ev" data-t="xmasEv"></p>
     <form class="form" id="evForm" novalidate>
       <div class="f"><label for="evDay" data-t="fDay"></label><select id="evDay" required></select></div>
       <div class="f"><label for="evMonth" data-t="fMonth"></label><select id="evMonth" required></select></div>
@@ -564,7 +582,7 @@ li.sub{font-family:var(--menu);font-size:.98rem;font-weight:700;letter-spacing:.
 <script>
 /* ---------- Textos de la interfaz ---------- */
 const UI = {
-  es:{ code:"ES", xmas:"Felices Fiestas", xmasFoot:"Feliz Navidad y próspero Año Nuevo", tagline:"Cocina fusión, alma peruana", kind:"Restobar · Coctelería · Concepción",
+  es:{ code:"ES", xmasEv:"Cenas navideñas y celebraciones de fin de año", xmas:"Felices Fiestas", xmasFoot:"Feliz Navidad y próspero Año Nuevo", tagline:"Cocina fusión, alma peruana", kind:"Restobar · Coctelería · Concepción",
        food:"Cocina", bar:"Bar", seeFood:"Ver la carta", seeBar:"Bar y cócteles", howTo:"Cómo llegar",
        foodK:"La carta", foodT:"Cocina", foodP:"Sabores del Perú con un giro de autor.",
        barK:"Bar & bebestibles", barT:"Bar", barP:"Coctelería de autor, clásicos, cervezas, destilados y más.",
@@ -579,7 +597,7 @@ const UI = {
        types:["Cumpleaños","Aniversario","Evento de empresa","Despedida","Reunión familiar","Junta de amigos","Otro"],
        found:"Resultados", visitK:"Te esperamos", visit:"Visítanos", follow:"Síguenos",
        nuevo:"Nuevo", legal:"Valores en pesos chilenos (CLP)." },
-  en:{ code:"EN", xmas:"Happy Holidays", xmasFoot:"Merry Christmas & Happy New Year", tagline:"Fusion cuisine, Peruvian soul", kind:"Restobar · Cocktails · Concepción",
+  en:{ code:"EN", xmasEv:"Christmas dinners and year-end celebrations", xmas:"Happy Holidays", xmasFoot:"Merry Christmas & Happy New Year", tagline:"Fusion cuisine, Peruvian soul", kind:"Restobar · Cocktails · Concepción",
        food:"Food", bar:"Bar", seeFood:"See the menu", seeBar:"Bar & cocktails", howTo:"Get directions",
        foodK:"The menu", foodT:"Kitchen", foodP:"Peruvian flavors with a signature twist.",
        barK:"Bar & drinks", barT:"Bar", barP:"Signature cocktails, classics, beers, spirits and more.",
