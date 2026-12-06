@@ -809,7 +809,7 @@ const BAR=[
  I("Espresso Skinner",0,"Vodka, licor de menta, licor de café y syrup simple.","Vodka, mint liqueur, coffee liqueur and simple syrup.","7.000",{nuevo:true}),
  I("Camino Nonguén",0,"Vodka, limón, goma, ginger beer y mix de cítricos.","Vodka, lemon, syrup, ginger beer and citrus mix.","7.900"),
  I("Pear Maslow",0,"Vodka de pera, sirope de pepino, reducción de jengibre, jugo de limón y soda.","Pear vodka, cucumber syrup, ginger reduction, lemon juice and soda.","7.000",{nuevo:true}),
- I("Gin Beer Rogers",0,"Gin, jugo de limón, syrup simple y cerveza a elección.","Gin, lemon juice, simple syrup and beer of your choice.","7.500",{nuevo:true})
+ I("Ginbeer Rogers",0,"Gin, jugo de limón, syrup simple y cerveza a elección.","Gin, lemon juice, simple syrup and beer of your choice.","7.500",{nuevo:true})
 ]},
 {id:"pecera",es:"Pecera Bandura (4 Ltrs)",en:"Bandura fishbowl (4 L)",note:["Spritz en pecera de 4 litros, ideal para compartir.","Spritz served in a 4-liter fishbowl, perfect for sharing."],items:[
  I("Aperol","Aperol Fishbowl","","","36.900"),
@@ -826,9 +826,9 @@ const BAR=[
  I("Mojito Beer",0,"","","7.000")
 ]},
 {id:"tragos",es:"Daiquiris, margaritas y más",en:"Daiquiris, margaritas & more",items:[
- I("Daiquiri Tradicional o Sabores","Daiquiri","","Classic or flavored.","6.500"),
- I("Margaritas Tradicional","Classic Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.200"),
- I("Margaritas Sabores","Flavored Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.500"),
+ I("Daiquiri Tradicional o Sabores","Daiquiri","Borde a elección: sal o azúcar rubia.","Classic or flavored. Rim of your choice: salt or brown sugar.","6.500"),
+ I("Margaritas Tradicional","Classic Margarita","","","6.200"),
+ I("Margaritas Sabores","Flavored Margarita","","","6.500"),
  I("Coladas Sabores","Coladas","Piña, frambuesa, mango o maracuyá.","Pineapple, raspberry, mango or passion fruit.","6.500"),
  I("Sangría de la Casa","House Sangria","","",V(["Copa","Glass","6.000"],["Jarra","Pitcher","13.900"])),
  I("Moscow Mule Tradicional","Moscow Mule","","","6.800"),
@@ -840,7 +840,7 @@ const BAR=[
  I("Ramazzotti Spritz",0,"","","6.900"),
  I("Ramazzotti Violetto Spritz",0,"","","6.900"),
  I("Saint Germain Spritz",0,"","","7.500"),
- I("Gin Bombay + Red Bull",0,"Red Bull de sabores.","Bombay gin + flavored Red Bull.","7.000"),
+ I("Gin Bombay + Redbull Sabores","Bombay Gin + Red Bull","Red Bull de sabores.","Bombay gin + flavored Red Bull.","7.000"),
  I("Red Bull (250 ml)",0,"Original, Red, Yellow o Purple.","Original, Red, Yellow or Purple.","3.000")
 ]},
 {id:"sours",es:"Sours",en:"Sours",items:[
@@ -863,7 +863,7 @@ const BAR=[
  I("Orgasmo",0,"","","6.500"),
  I("Kir Royal",0,"","","6.200"),
  I("Cosmopolitan",0,"","","6.500"),
- I("Long Island Iced Tea",0,"","","6.500"),
+ I("Long Island Ice Tea","Long Island Iced Tea","","","6.500"),
  I("Tequila Sunrise",0,"","","6.200"),
  I("Tom Collins",0,"","","6.500"),
  I("Bramble",0,"","","6.500"),
@@ -887,7 +887,7 @@ const BAR=[
  I("Sin alcohol","Alcohol-free","Heineken o Kunstmann.","Heineken or Kunstmann.","4.500"),
  S("Cerveza Arte","Arte craft beer"),
  I("Red Ale",0,"6° · Triple malta · IBU 30","6% ABV · Triple malt · IBU 30","6.500"),
- I("Calafate",0,"4,2° · Doble malta · IBU 25","4.2% ABV · Double malt · IBU 25","6.500"),
+ I("Calafate",0,"","","6.500"),
  S("Shop","Draft"),
  I("Stella Artois","Stella Artois Draft","","","5.900"),
  I("Corona","Corona Draft","","","5.900"),
@@ -905,7 +905,7 @@ const BAR=[
  S("Whisky"),
  I("Jack Daniels 7","Jack Daniel's Old No. 7","","",V(["Tradicional","Classic","6.800"],["Sabores","Flavors","7.500"])),
  I("Jack Daniels Gentelman","Gentleman Jack","","","8.000"),
- I("Johnnie Walker",0,"","",V(["Red Label","Red Label","5.900"],["Black Label","Black Label","6.900"],["Double Black","Double Black","7.900"])),
+ I("Johnnie Walker",0,"","",V(["Red","Red Label","5.900"],["Black","Black Label","6.900"],["Doble Black","Double Black","7.900"])),
  I("Chivas Regal",0,"","",V(["12 años","12 years","8.200"],["18 años","18 years","11.500"])),
  S("Gin"),
  I("Gin Bombay","Bombay Gin","","","6.500"),
@@ -922,9 +922,10 @@ const BAR=[
  I("Araucano",0,"","","4.900")
 ]},
 {id:"shots",es:"Shots",en:"Shots",items:[
- I("Tequila Don Julio",0,"","","7.900"),
- I("Tequila Olmeca Blanco",0,"","","4.300"),
- I("Tequila José Cuervo",0,"Silver o reposado.","Silver or reposado.","4.000"),
+ S("Tequilas","Tequila"),
+ I("Don Julio","Don Julio Tequila","","","7.900"),
+ I("Olmeca Blanco","Olmeca Blanco Tequila","","","4.300"),
+ I("José Cuervo (Silver/Reposado)","José Cuervo Tequila (Silver/Reposado)","","","4.000"),
  I("Jägermeister","Jägermeister Shot","","","4.000"),
  I("Cucaracha",0,"","","5.000"),
  I("Jack Fire",0,"","","5.000")
