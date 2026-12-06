@@ -764,12 +764,12 @@ const FOOD=[
  I("Verduras salteadas","Sautéed vegetables","","","3.500")
 ]},
 {id:"parrilladas",es:"Parrilladas",en:"Grill platters",items:[
- I("Parrillada Bandura",0,"Lomo de vacuno, pechuga de pollo, chuleta de cerdo, chunchules, papas cocidas, longaniza y prieta, con sopaipillas y pebre.","Beef loin, chicken breast, pork chop, chunchules (tripe), boiled potatoes, longaniza sausage and blood sausage, with sopaipillas and pebre.",[["2 personas","2 people","38.000"],["3 personas","3 people","58.000"]]),
+ I("Parrilladas Bandura","Bandura Grill Platter","Lomo de vacuno, pechuga de pollo, chuleta de cerdo, chunchules, papas cocidas, longaniza y prieta, con sopaipillas y pebre.","Beef loin, chicken breast, pork chop, chunchules (tripe), boiled potatoes, longaniza sausage and blood sausage, with sopaipillas and pebre.",[["2 personas","2 people","38.000"],["3 personas","3 people","58.000"]]),
  I("Parrillada Marina","Seafood Grill Platter","Brochetas de pescado de temporada, pulpo y saltado de mariscos (machas, calamar y camarones), ostiones parmesanos sobre una rica base de papas doradas. Incluye salsa de la casa.","Skewers of seasonal fish, octopus and sautéed seafood (clams, squid and shrimp), parmesan scallops over a base of golden potatoes. House sauce included.",[["2 personas","2 people","35.000"],["3 personas","3 people","48.000"]])
 ]},
 {id:"masas",es:"Empanadas y sopaipillas",en:"Empanadas & sopaipillas",items:[
  I("Empanada de Pino","Beef Empanada (pino)","","",[["6 unidades","6 pieces","8.000"],["Unidad","Each","1.800"]]),
- I("Empanada de Queso","Cheese Empanada","","",[["6 unidades","6 pieces","7.500"],["Unidad","Each","1.600"]]),
+ I("Empanadas de Queso","Cheese Empanada","","",[["6 unidades","6 pieces","7.500"],["Unidad","Each","1.600"]]),
  I("Sopaipillas",0,"","",[["6 unidades","6 pieces","5.000"],["Unidad","Each","1.200"]],{nuevo:true})
 ]},
 {id:"ninos",es:"Menú niños",en:"Kids' menu",items:[
@@ -790,10 +790,12 @@ const FOOD=[
 /* ===== BAR ===== */
 const BAR=[
 {id:"jugos",es:"Jugos y limonadas",en:"Juices & lemonades",items:[
- I("Jugo Natural","Fresh Juice","Frambuesa, maracuyá, frutilla, piña o mango.","Raspberry, passion fruit, strawberry, pineapple or mango.","3.500"),
- I("Jugo Pasión Fresca","Pasión Fresca Juice","Mango o maracuyá, piña y menta.","Mango or passion fruit, pineapple and mint.","4.200"),
- I("Jugo Aroma Dulce","Aroma Dulce Juice","Manzana roja, canela y naranja.","Red apple, cinnamon and orange.","4.200"),
- I("Jugo Detox","Detox Juice","Pepino, albahaca, jengibre y apio.","Cucumber, basil, ginger and celery.","4.200"),
+ I("Jugos Natural","Fresh Juice","Frambuesa, maracuyá, frutilla, piña o mango.","Raspberry, passion fruit, strawberry, pineapple or mango.","3.500"),
+ S("Jugos Bandura","Bandura juices"),
+ I("Pasión Fresca","Pasión Fresca Juice","Mango o maracuyá, piña y menta.","Mango or passion fruit, pineapple and mint.","4.200"),
+ I("Aroma Dulce","Aroma Dulce Juice","Manzana roja, canela y naranja.","Red apple, cinnamon and orange.","4.200"),
+ I("Detox","Detox Juice","Pepino, albahaca, jengibre y apio.","Cucumber, basil, ginger and celery.","4.200"),
+ S("Limonadas","Lemonades"),
  I("Limonada Tradicional","Classic Lemonade","Limón, goma y agua.","Lemon, syrup and water.","3.900"),
  I("Limonada Menta","Mint Lemonade","Limón, menta, agua y goma.","Lemon, mint, water and syrup.","3.900"),
  I("Limonada Menta-Jengibre","Mint & Ginger Lemonade","Limón, menta, jengibre, agua y goma.","Lemon, mint, ginger, water and syrup.","4.200"),
@@ -809,10 +811,10 @@ const BAR=[
  I("Pear Maslow",0,"Vodka de pera, sirope de pepino, reducción de jengibre, jugo de limón y soda.","Pear vodka, cucumber syrup, ginger reduction, lemon juice and soda.","7.000",{nuevo:true}),
  I("Gin Beer Rogers",0,"Gin, jugo de limón, syrup simple y cerveza a elección.","Gin, lemon juice, simple syrup and beer of your choice.","7.500",{nuevo:true})
 ]},
-{id:"pecera",es:"Pecera Bandura (4 L)",en:"Bandura fishbowl (4 L)",note:["Spritz en pecera de 4 litros, ideal para compartir.","Spritz served in a 4-liter fishbowl, perfect for sharing."],items:[
- I("Pecera Aperol","Aperol Fishbowl","","","36.900"),
- I("Pecera Ramazzotti","Ramazzotti Fishbowl","","","39.900"),
- I("Pecera Tropical Gin","Tropical Gin Fishbowl","","","45.900")
+{id:"pecera",es:"Pecera Bandura (4 Ltrs)",en:"Bandura fishbowl (4 L)",note:["Spritz en pecera de 4 litros, ideal para compartir.","Spritz served in a 4-liter fishbowl, perfect for sharing."],items:[
+ I("Aperol","Aperol Fishbowl","","","36.900"),
+ I("Ramazzotti","Ramazzotti Fishbowl","","","39.900"),
+ I("Tropical Gin","Tropical Gin Fishbowl","","","45.900")
 ]},
 {id:"mojitos",es:"Mojitos",en:"Mojitos",items:[
  I("Mojito Tradicional","Classic Mojito","","","6.000"),
@@ -825,8 +827,8 @@ const BAR=[
 ]},
 {id:"tragos",es:"Daiquiris, margaritas y más",en:"Daiquiris, margaritas & more",items:[
  I("Daiquiri Tradicional o Sabores","Daiquiri","","Classic or flavored.","6.500"),
- I("Margarita Tradicional","Classic Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.200"),
- I("Margarita Sabores","Flavored Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.500"),
+ I("Margaritas Tradicional","Classic Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.200"),
+ I("Margaritas Sabores","Flavored Margarita","Borde a elección: sal o azúcar rubia.","Rim of your choice: salt or brown sugar.","6.500"),
  I("Coladas Sabores","Coladas","Piña, frambuesa, mango o maracuyá.","Pineapple, raspberry, mango or passion fruit.","6.500"),
  I("Sangría de la Casa","House Sangria","","",V(["Copa","Glass","6.000"],["Jarra","Pitcher","13.900"])),
  I("Moscow Mule Tradicional","Moscow Mule","","","6.800"),
@@ -839,12 +841,12 @@ const BAR=[
  I("Ramazzotti Violetto Spritz",0,"","","6.900"),
  I("Saint Germain Spritz",0,"","","7.500"),
  I("Gin Bombay + Red Bull",0,"Red Bull de sabores.","Bombay gin + flavored Red Bull.","7.000"),
- I("Red Bull 250 ml",0,"Original, Red, Yellow o Purple.","Original, Red, Yellow or Purple.","3.000")
+ I("Red Bull (250 ml)",0,"Original, Red, Yellow o Purple.","Original, Red, Yellow or Purple.","3.000")
 ]},
 {id:"sours",es:"Sours",en:"Sours",items:[
- I("Pisco Sour Tradicional","Classic Pisco Sour","","",V(["Normal","Regular","6.000"],["Catedral","Catedral (large)","8.900"])),
+ I("Tradicional","Classic Pisco Sour","","",V(["Normal","Regular","6.000"],["Catedral","Catedral (large)","8.900"])),
  I("Sour Peruano","Peruvian Sour","","",V(["Normal","Regular","6.500"],["Catedral","Catedral (large)","9.500"])),
- I("Sour Sabores","Flavored Sour","Pulpa a elección.","Fruit pulp of your choice.","6.500"),
+ I("Sour Sabores (Pulpa a Elección)","Flavored Sour","","Fruit pulp of your choice.","6.500"),
  I("Sour Menta","Mint Sour","","","6.500"),
  I("Sour Jengibre","Ginger Sour","","","6.500"),
  I("Whisky Sour",0,"","","6.800"),
@@ -884,11 +886,11 @@ const BAR=[
  I("Kunstmann Torobayo",0,"","","4.900"),
  I("Sin alcohol","Alcohol-free","Heineken o Kunstmann.","Heineken or Kunstmann.","4.500"),
  S("Cerveza Arte","Arte craft beer"),
- I("Arte Red Ale",0,"6° · Triple malta · IBU 30","6% ABV · Triple malt · IBU 30","6.500"),
- I("Arte Lager",0,"4,2° · Doble malta · IBU 25","4.2% ABV · Double malt · IBU 25","6.500"),
+ I("Red Ale",0,"6° · Triple malta · IBU 30","6% ABV · Triple malt · IBU 30","6.500"),
+ I("Lager",0,"4,2° · Doble malta · IBU 25","4.2% ABV · Double malt · IBU 25","6.500"),
  S("Shop","Draft"),
- I("Shop Stella Artois","Stella Artois Draft","","","5.900"),
- I("Shop Corona","Corona Draft","","","5.900"),
+ I("Stella Artois","Stella Artois Draft","","","5.900"),
+ I("Corona","Corona Draft","","","5.900"),
  I("Base Michelada / Chelada","Michelada / Chelada mix","","","1.200")
 ]},
 {id:"destilados",es:"Destilados",en:"Spirits",items:[
@@ -923,7 +925,7 @@ const BAR=[
  I("Tequila Don Julio",0,"","","7.900"),
  I("Tequila Olmeca Blanco",0,"","","4.300"),
  I("Tequila José Cuervo",0,"Silver o reposado.","Silver or reposado.","4.000"),
- I("Shot Jägermeister","Jägermeister Shot","","","4.000"),
+ I("Jägermeister","Jägermeister Shot","","","4.000"),
  I("Cucaracha",0,"","","5.000"),
  I("Jack Fire",0,"","","5.000")
 ]},
@@ -933,17 +935,17 @@ const BAR=[
  I("Martini Asti / Rosé",0,"Botella.","Bottle.","19.990"),
  I("Viña Mar Moscato",0,"Botella.","Bottle.","16.200"),
  S("Vinos","Wines"),
- I("Castillo de Molina (copa)","Castillo de Molina (glass)","Carménère o Cabernet Sauvignon.","Carménère or Cabernet Sauvignon.","4.000"),
- I("Marqués de Casa Concha",0,"Carménère o Cabernet. Botella.","Carménère or Cabernet. Bottle.","19.990"),
- I("Castillo de Molina Late Harvest",0,"","","8.000"),
+ I("Castillo Molina (Copa)","Castillo de Molina (glass)","Carménère o Cabernet Sauvignon.","Carménère or Cabernet Sauvignon.","4.000"),
+ I("Marqués Casa Concha",0,"Carménère o Cabernet. Botella.","Carménère or Cabernet. Bottle.","19.990"),
+ I("Castillo Molina Late Harvest",0,"","","8.000"),
  I("Vino Diablo","Diablo Wine","Diablo Dark, Diablo Red o Diablo Blue. Botella.","Diablo Dark, Diablo Red or Diablo Blue. Bottle.","12.990"),
- I("Tarapacá Etiqueta Negra","Tarapacá Black Label","Botella.","Bottle.","15.990")
+ I("Vino Tarapacá Etiqueta Negra","Tarapacá Black Label","Botella.","Bottle.","15.990")
 ]},
 {id:"sinalcohol",es:"Bebidas, aguas y café",en:"Soft drinks, water & coffee",items:[
- I("Coca-Cola",0,"Normal, light o zero.","Regular, light or zero.","2.500"),
+ I("Coca Cola","Coca-Cola","Normal, light o zero.","Regular, light or zero.","2.500"),
  I("Fanta",0,"","","2.500"),
  I("Sprite",0,"Normal, light o zero.","Regular, light or zero.","2.500"),
- I("Agua Vital / Cachantun","Vital / Cachantun Water","Con o sin gas.","Sparkling or still.","2.000"),
+ I("Aguas Vital / Cachantun","Vital / Cachantun Water","Con o sin gas.","Sparkling or still.","2.000"),
  I("Té","Tea","","","3.000"),
  I("Café","Coffee","","","3.000")
 ]}
