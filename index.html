@@ -468,6 +468,21 @@ li.sub{font-family:var(--menu);font-size:.98rem;font-weight:700;letter-spacing:.
 @keyframes xmas-glint{0%,100%{opacity:.35}50%{opacity:1}}
 .xmas-foot{margin-top:12px;color:var(--gold-soft);font-family:var(--serif);font-style:italic;font-size:1.05rem;letter-spacing:.04em}
 .xmas-foot::before{content:"✦";display:block;font-style:normal;font-size:.7rem;color:var(--gold);margin-bottom:6px;opacity:.8}
+
+/* ===== Fotos de platos ===== */
+.ph{margin:12px 0 2px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;max-width:440px;
+  border:1.5px solid rgba(165,128,58,.55);box-shadow:0 6px 16px rgba(22,53,31,.18);background:#1f4128}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.cph{display:grid;gap:12px;margin:16px 0 4px;max-width:440px}
+.cph .ph{margin:0}
+.cph.n2{grid-template-columns:1fr 1fr;max-width:640px}
+.cph.n2 .ph{aspect-ratio:4/3}
+@media(max-width:819px){.item:has(>.ph){display:flex;flex-direction:column}.item>.ph{order:9;width:100%}}
+@media(min-width:820px){
+  .item{display:flow-root}
+  .item>.ph{float:right;width:170px;margin:8px 0 4px 16px;aspect-ratio:4/3;border-radius:12px}
+  .item:has(>.ph) .d{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -651,7 +666,7 @@ const V=(...a)=>a; // variantes
 
 /* ===== COCINA ===== */
 const FOOD=[
-{id:"frias",es:"Entradas frías",en:"Cold starters",items:[
+{id:"frias",img:["img/entradas-frias.jpg"],es:"Entradas frías",en:"Cold starters",items:[
  I("Causa Limeña",0,"Masa a base de papa amarilla rellena con pollo y palta, saborizada con especias peruanas.","Yellow potato terrine filled with chicken and avocado, seasoned with Peruvian spices.","9.900"),
  I("Causa de Camarones y Jaibas","Shrimp & Crab Causa","Masa a base de papa amarilla rellena con camarones y pulpa de jaiba, saborizada con especias peruanas.","Yellow potato terrine filled with shrimp and crab meat, seasoned with Peruvian spices.","14.500"),
  I("Pulpo al Olivo","Octopus in Olive Sauce","Láminas de pulpo aliñadas con limón, orégano y sal, bañadas con salsa de aceituna.","Sliced octopus dressed with lime, oregano and salt, topped with olive sauce.","14.500"),
@@ -667,8 +682,8 @@ const FOOD=[
 ]},
 {id:"ceviches",es:"Ceviches y tiraditos",en:"Ceviches & tiraditos",items:[
  I("Ceviche Mixto","Mixed Ceviche","Pescado, láminas de pulpo, camarones, machas y calamar, aliñados con limón peruano, leche de tigre y especias peruanas.","Fish, sliced octopus, shrimp, clams and squid, dressed with Peruvian lime, leche de tigre and Peruvian spices.","15.500"),
- I("Ceviche Bandura",0,"Pescado, láminas de pulpo, calamar, camarones, machas, ostiones y pinzas de jaiba, aliñados con limón peruano, salsa de rocoto y leche de tigre, con choclo, camote y el secreto del chef.","Fish, sliced octopus, squid, shrimp, clams, scallops and crab claws, dressed with Peruvian lime, rocoto sauce and leche de tigre, with corn, sweet potato and the chef's secret.","18.500"),
- I("Ceviche de Palteado","Avocado Ceviche","Cubos de salmón, palta y camarones, aliñados con limón peruano y especias peruanas.","Cubes of salmon, avocado and shrimp, dressed with Peruvian lime and Peruvian spices.","16.000"),
+ I("Ceviche Bandura",0,"Pescado, láminas de pulpo, calamar, camarones, machas, ostiones y pinzas de jaiba, aliñados con limón peruano, salsa de rocoto y leche de tigre, con choclo, camote y el secreto del chef.","Fish, sliced octopus, squid, shrimp, clams, scallops and crab claws, dressed with Peruvian lime, rocoto sauce and leche de tigre, with corn, sweet potato and the chef's secret.","18.500",{img:"img/ceviche-bandura.jpg"}),
+ I("Ceviche de Palteado","Avocado Ceviche","Cubos de salmón, palta y camarones, aliñados con limón peruano y especias peruanas.","Cubes of salmon, avocado and shrimp, dressed with Peruvian lime and Peruvian spices.","16.000",{img:"img/ceviche-palteado.jpg"}),
  I("Ceviche de Reineta","Reineta Ceviche","Trozos de reineta aliñados con limón peruano, leche de tigre, cebolla y especias peruanas.","Pieces of reineta (Pacific pomfret) dressed with Peruvian lime, leche de tigre, onion and Peruvian spices.","13.500"),
  I("Ceviche de Corvina","Sea Bass Ceviche","Cubos de corvina aliñados con limón peruano y especias peruanas.","Cubes of sea bass dressed with Peruvian lime and Peruvian spices.","14.500"),
  I("Tiradito Criollo",0,"Láminas de pescado aliñadas con limón peruano, crema de ají amarillo y leche de tigre, sazonado por chef peruano.","Thin slices of fish dressed with Peruvian lime, yellow chili cream and leche de tigre, seasoned by a Peruvian chef.","14.500"),
@@ -706,17 +721,17 @@ const FOOD=[
  I("Chaufa de Pollo","Chicken Chaufa","Trozos de pollo salteados en salsa de soya y ostras, mezclados con arroz frito, aceite de sésamo y especias peruanas.","Pieces of chicken sautéed in soy and oyster sauce, mixed with fried rice, sesame oil and Peruvian spices.","11.900"),
  I("Chaufa Tres Sabores","Three-Flavor Chaufa","Trozos de carne, pollo y camarones salteados con salsa de soya y de ostras, mezclados con arroz frito, aceite de sésamo y especias peruanas.","Beef, chicken and shrimp sautéed in soy and oyster sauce, mixed with fried rice, sesame oil and Peruvian spices.","15.900",{nuevo:true}),
  I("Filete a lo Macho","Filete a lo Macho (beef with seafood)","Filete de vacuno a la plancha coronado con mariscos salteados en vino blanco y salsa de coral. Acompañamiento a elección.","Grilled beef tenderloin topped with seafood sautéed in white wine and coral sauce. Choice of side.","18.000"),
- I("Lomo Saltado","Lomo Saltado (Peruvian beef stir-fry)","Trozos de filete de vacuno salteados con cebolla, tomate, salsa de soya y especias peruanas, con arroz blanco y papas fritas.","Pieces of beef tenderloin stir-fried with onion, tomato, soy sauce and Peruvian spices, served with white rice and fries.","17.000"),
+ I("Lomo Saltado","Lomo Saltado (Peruvian beef stir-fry)","Trozos de filete de vacuno salteados con cebolla, tomate, salsa de soya y especias peruanas, con arroz blanco y papas fritas.","Pieces of beef tenderloin stir-fried with onion, tomato, soy sauce and Peruvian spices, served with white rice and fries.","17.000",{img:"img/lomo-saltado.jpg"}),
  I("Arroz con Mariscos","Seafood Rice","Salteado de mariscos en vino blanco, salsa macho y especias peruanas, mezclado con arroz cremoso al estilo peruano.","Seafood sautéed in white wine, macho sauce and Peruvian spices, mixed with creamy Peruvian-style rice.","16.000")
 ]},
 {id:"aves",es:"Aves",en:"Poultry",note:["Con acompañamiento a elección (ver Agregados).","With your choice of side (see Sides)."],items:[
  I("Pollo en Salsa de Champiñones","Chicken in Mushroom Sauce","Filete de pollo a la plancha bañado en salsa bechamel con champiñones, aromatizado con vino blanco.","Grilled chicken fillet in béchamel sauce with mushrooms, scented with white wine.","14.500"),
  I("Gordonblue de Pollo","Chicken Cordon Bleu","Pollo relleno con jamón y queso, apanado en harina, huevo y panko, frito y bañado con salsa bechamel.","Chicken stuffed with ham and cheese, breaded in flour, egg and panko, fried and topped with béchamel sauce.","14.000"),
  I("Pollo a la Plancha","Grilled Chicken","Pollo a la plancha.","Grilled chicken.","11.000"),
- I("Pollo en Salsa Se Teriyaki","Chicken Teriyaki","Pollo saltado con verduras en salsa teriyaki.","Chicken sautéed with vegetables in teriyaki sauce.","14.500"),
+ I("Pollo en Salsa Se Teriyaki","Chicken Teriyaki","Pollo saltado con verduras en salsa teriyaki.","Chicken sautéed with vegetables in teriyaki sauce.","14.500",{img:"img/pollo-teriyaki.jpg"}),
  I("Pollo del Chef","Chef's Chicken","Pollo relleno de queso a la plancha, bañado en salsa huancaína con camarones.","Grilled cheese-stuffed chicken in huancaína sauce with shrimp.","14.500")
 ]},
-{id:"carnes",es:"Carnes",en:"Beef",items:[
+{id:"carnes",img:["img/carnes.jpg"],es:"Carnes",en:"Beef",items:[
  I("Filete a la Plancha","Grilled Tenderloin","Filete a la plancha con acompañamiento a elección.","Grilled beef tenderloin with your choice of side.","14.500"),
  I("Filete Mar y Tierra","Surf & Turf Tenderloin","Filete de vacuno a la plancha coronado con camarones ecuatorianos, flameado con pisco en salsa de ají amarillo y estragón.","Grilled beef tenderloin topped with Ecuadorian shrimp, flambéed with pisco in yellow chili and tarragon sauce.","17.500"),
  I("Filete Ritual",0,"Filete a la plancha en salsa pesto con alcachofas y champiñones, acompañado de ñoquis.","Grilled tenderloin in pesto sauce with artichokes and mushrooms, served with gnocchi.","16.900"),
@@ -744,13 +759,13 @@ const FOOD=[
  I("Salmón del Chef","Chef's Salmon","Salmón a la plancha bañado en salsa de la casa con camarones y pulpo.","Grilled salmon in the house sauce with shrimp and octopus.","16.900"),
  I("Risotto de Camarones","Shrimp Risotto","Risotto con azafrán cubierto con fina salsa de camarones, champiñones y vino blanco.","Saffron risotto covered in a fine shrimp sauce with mushrooms and white wine.","16.500")
 ]},
-{id:"pastas",es:"Pastas",en:"Pasta",items:[
+{id:"pastas",img:["img/pastas.jpg"],es:"Pastas",en:"Pasta",items:[
  I("Fetuccini Andino","Andean Fettuccine","Fetuccini en salsa huancaína con lomo saltado.","Fettuccine in huancaína sauce with lomo saltado.","16.900"),
  I("Fetuccini Saltado de Vacuno","Beef Stir-Fry Fettuccine","Trozos de filete de vacuno salteados con cebolla, tomate y pimiento, con un toque de soya y especias orientales.","Pieces of beef tenderloin sautéed with onion, tomato and bell pepper, with a touch of soy and oriental spices.","16.500"),
  I("Fetuccini Tres Sabores","Three-Flavor Fettuccine","Salteado de carne, pollo y camarones en salsa de soya, tomate, cebolla y especias peruanas.","Beef, chicken and shrimp sautéed in soy sauce, tomato, onion and Peruvian spices.","17.500"),
  I("Timbal de Mariscos","Seafood Timbale","Fetuccini con salsa de coral, láminas de pulpo, machas, camarones y calamar.","Fettuccine with coral sauce, sliced octopus, clams, shrimp and squid.","17.500")
 ]},
-{id:"sopas",es:"Sopas",en:"Soups",items:[
+{id:"sopas",img:["img/sopa-1.jpg","img/sopa-2.jpg"],es:"Sopas",en:"Soups",items:[
  I("Parihuela",0,"Mixtura de mariscos y pescado en salsa de coral y fondo de pescado.","A mix of seafood and fish in coral sauce and fish stock.","16.500"),
  I("Chupe Peruano","Peruvian Chupe","Camarones en salsa de coral con fondo de pescado, arroz y huevo escalfado.","Shrimp in coral sauce with fish stock, rice and poached egg.","15.500"),
  I("Caldillo de Congrio","Conger Eel Soup","Salsa de coral con camarones, yuca y congrio aromatizado con vino blanco.","Coral sauce with shrimp, cassava and conger eel scented with white wine.","14.500"),
@@ -977,6 +992,7 @@ function itemHTML(it){
   if(it.sub) return '<li class="sub">'+name+'</li>';
   const desc=es()?it.d:it.de;
   let h='<li class="item"><div class="row"><h4>'+hl(name)+(it.nuevo?'<span class="badge">'+UI[lang].nuevo+'</span>':'')+'</h4>'+priceHTML(it.p)+'</div>';
+  if(it.img) h+='<figure class="ph"><img src="'+it.img+'" alt="'+name+'" loading="lazy" decoding="async"></figure>';
   if(desc) h+='<p class="d">'+hl(desc)+'</p>';
   if(Array.isArray(it.p)) h+='<ul class="vars">'+it.p.map(x=>'<li><span>'+(es()?x[0]:x[1])+'</span><span class="dots"></span><span class="price">$'+x[2]+'</span></li>').join("")+'</ul>';
   if(it.q) h+='<p class="q">“'+(es()?it.q[0]:it.q[1])+'”</p>';
@@ -985,6 +1001,7 @@ function itemHTML(it){
 function sectionHTML(c,i){
   return '<section class="cat" id="'+c.id+'"><p class="num">'+String(i+1).padStart(2,"0")+'</p><h3><span class="pill">'+(es()?c.es:c.en)+'</span></h3>'
     +(c.note?'<p class="note">'+(es()?c.note[0]:c.note[1])+'</p>':'')
+    +(c.img?'<div class="cph n'+c.img.length+'">'+c.img.map(s=>'<figure class="ph"><img src="'+s+'" alt="'+(es()?c.es:c.en)+'" loading="lazy" decoding="async"></figure>').join('')+'</div>':'')
     +'<ul class="items">'+c.items.map(itemHTML).join("")+'</ul></section>';
 }
 function matches(it){
