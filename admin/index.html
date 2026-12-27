@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#223727">
+<title>Panel · Bandura</title>
+<link rel="icon" href="logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#223727;--tinta:#16351f;--crema:#f6efe0;--papel:#fffaf0;--linea:#dccfb0;--suave:#5c5848;--oro:#c9a961;--rojo:#8f2f24}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Jost,system-ui,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+h1,h2{font-family:"Crimson Text",Georgia,serif;font-weight:700;line-height:1.1}
+.barra{background:var(--verde);color:var(--crema)}
+.barra>div{max-width:640px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.barra img{width:42px;height:42px;border-radius:50%}
+.barra h1{font-size:1.5rem;flex:1}
+.salir{background:none;border:1px solid var(--oro);border-radius:999px;padding:9px 16px;font-size:.9rem}
+main{max-width:640px;margin:auto;padding:0 16px 60px}
+form{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:22px;margin-top:24px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--linea);background:#fff;font-size:1rem}
+form button{width:100%;margin-top:14px;height:50px;border:0;border-radius:999px;background:var(--tinta);color:var(--crema);font-weight:600}
+form button:disabled{opacity:.5}
+.msg{color:var(--rojo);margin-top:10px}
+#aviso{position:fixed;left:16px;right:16px;bottom:16px;max-width:608px;margin:auto;z-index:9;background:var(--rojo);color:#fff;padding:14px 16px;border-radius:12px}
+.filtros{position:sticky;top:0;z-index:5;background:var(--crema);padding:14px 0 10px;border-bottom:1px solid var(--linea)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tabs button{height:44px;border-radius:999px;border:1px solid var(--linea);background:var(--papel);font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.ayuda{color:var(--suave);margin:14px 0 0}
+h2{font-size:1.5rem;margin:26px 0 6px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:8px 0;border:0;border-top:1px solid var(--linea);background:none;font-size:1.06rem;text-align:left}
+.fila small{display:block;color:var(--suave);font-size:.86rem}
+.fila b{flex:none;width:108px;padding:8px 0;border-radius:999px;text-align:center;font-size:.86rem;font-weight:600;background:#dfe6d3}
+.fila[aria-pressed=true] b{background:var(--rojo);color:#fff}
+.fila:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header class="barra"><div><img src="logo.webp" alt=""><h1>Panel Bandura</h1><button class="salir" id="salir" type="button" hidden>Salir</button></div></header>
+<main>
+  <form id="entrar" hidden>
+    <input type="text" name="username" autocomplete="username" id="usuario" readonly hidden>
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <div id="panel" hidden>
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar un plato o un trago" aria-label="Buscar un plato o un trago" autocomplete="off">
+      <div class="tabs" id="tabs">
+        <button type="button" data-v="food">Cocina</button>
+        <button type="button" data-v="bar">Bar</button>
+        <button type="button" data-v="off">Agotados</button>
+      </div>
+    </div>
+    <p class="ayuda" id="ayuda"></p>
+    <div id="lista"></div>
+  </div>
+  <div id="aviso" role="alert" hidden></div>
+</main>
+<script src="../carta.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const GUARDADO='bandura_admin';
+let sesion=null,agotados={},vista='food',lista=false;
+const guardando=new Set();
+
+const leer=()=>{try{return localStorage.getItem(GUARDADO)}catch(e){return null}};
+const guardar=v=>{try{v?localStorage.setItem(GUARDADO,v):localStorage.removeItem(GUARDADO)}catch(e){}};
+function aviso(t){$('aviso').textContent=t||'';$('aviso').hidden=!t}
+
+async function login(clave){
+ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FIREBASE.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:clave,returnSecureToken:true})});
+ const d=await r.json();
+ if(!r.ok){
+  const c=(d.error&&d.error.message)||'';
+  throw new Error(/INVALID|NOT_FOUND/.test(c)&&!/API_KEY/i.test(c)?'Contraseña incorrecta.':/TOO_MANY/.test(c)?'Demasiados intentos. Espera unos minutos.':'No se pudo entrar. Intenta de nuevo.');
+ }
+ sesion={token:d.idToken,refresco:d.refreshToken,vence:Date.now()+d.expiresIn*1000};guardar(sesion.refresco);
+}
+// La sesión dura 1 hora y se renueva sola; devuelve null si hay que volver a entrar
+async function token(){
+ if(sesion&&sesion.token&&Date.now()<sesion.vence-60000)return sesion.token;
+ const refresco=sesion?sesion.refresco:leer();
+ if(!refresco)return null;
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FIREBASE.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:refresco})});
+ if(r.status>=500)throw new Error('servidor');
+ if(!r.ok)return null;
+ const d=await r.json();
+ sesion={token:d.id_token,refresco:d.refresh_token,vence:Date.now()+d.expires_in*1000};guardar(sesion.refresco);
+ return sesion.token;
+}
+
+function mostrar(dentro){$('entrar').hidden=dentro;$('panel').hidden=!dentro;$('salir').hidden=!dentro;if(!dentro)$('clave').focus()}
+function salir(texto){sesion=null;guardar(null);$('clave').value='';$('msg').textContent=texto||'';aviso('');mostrar(false)}
+
+// Una fila por producto; en las secciones "porVariante", una por variante
+const FILAS=[['food',FOOD],['bar',BAR]].flatMap(([menu,cats])=>cats.flatMap(c=>c.items.filter(i=>!i.sub).flatMap(i=>
+ i.vkeys?i.p.map((v,k)=>({menu,cat:c.es,key:i.vkeys[k],nombre:i.n+' · '+v[0],grupo:i.grupo}))
+        :[{menu,cat:c.es,key:i.key,nombre:i.n,grupo:i.grupo}])));
+const POR_CLAVE=Object.fromEntries(FILAS.map(f=>[f.key,f]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+function pintar(){
+ const q=norm($('q').value.trim()),n=FILAS.filter(f=>agotados[f.key]===true).length;
+ const ver=FILAS.filter(f=>q?norm(f.nombre+' '+f.grupo+' '+f.cat).includes(q):vista==='off'?agotados[f.key]===true:f.menu===vista);
+ let cat='',h='';
+ ver.forEach(f=>{
+  if(f.cat!==cat){cat=f.cat;h+=`<h2>${cat}</h2>`}
+  const ag=agotados[f.key]===true;
+  h+=`<button type="button" class="fila" data-clave="${f.key}" aria-pressed="${ag}"${guardando.has(f.key)||!lista?' disabled':''}><span>${f.nombre}${f.grupo&&f.grupo!==f.nombre?`<small>${f.grupo}</small>`:''}</span><b>${ag?'Agotado':'Disponible'}</b></button>`;
+ });
+ $('lista').innerHTML=h;
+ $('tabs').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',!q&&b.dataset.v===vista);if(b.dataset.v==='off')b.textContent='Agotados'+(n?` (${n})`:'')});
+ $('ayuda').textContent=ver.length?'Toca un producto para cambiarlo. En la carta se actualiza en un minuto, más o menos.':q?'No hay productos con ese nombre.':'No hay nada agotado.';
+}
+async function cargar(){
+ const r=await fetch(urlAgotados(),{cache:'no-store'});
+ if(!r.ok)throw new Error('lectura');
+ const d=await r.json()||{};
+ if(guardando.size)return; // no pisar un cambio que se está guardando
+ agotados=d;lista=true;pintar();
+}
+async function abrir(){
+ mostrar(true);
+ try{await cargar();aviso('')}
+ catch(e){lista=false;pintar();aviso('No se pudo cargar la lista. Revisa tu internet y recarga la página.')}
+}
+
+$('lista').addEventListener('click',async e=>{
+ const b=e.target.closest('.fila');if(!b||b.disabled)return;
+ const clave=b.dataset.clave,agotar=agotados[clave]!==true;
+ guardando.add(clave);b.disabled=true;aviso('');
+ try{
+  const t=await token();
+  if(!t){salir('Tu sesión se cerró. Entra de nuevo.');return}
+  const r=await fetch(urlAgotados(clave)+'?auth='+encodeURIComponent(t),agotar?{method:'PUT',body:'true'}:{method:'DELETE'});
+  if(r.status===401){salir('Tu sesión se cerró. Entra de nuevo.');return}
+  if(!r.ok)throw new Error('escritura');
+  if(agotar)agotados[clave]=true;else delete agotados[clave];
+ }catch(err){aviso(`No se guardó el cambio de ${POR_CLAVE[clave].nombre}. Revisa tu internet e intenta de nuevo.`)}
+ finally{guardando.delete(clave);pintar()}
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vista=b.dataset.v;$('q').value='';pintar();scrollTo(0,0)});
+$('q').addEventListener('input',pintar);
+$('entrar').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const b=e.target.querySelector('button');b.disabled=true;$('msg').textContent='';
+ try{await login($('clave').value);$('clave').value='';await abrir()}
+ catch(err){$('msg').textContent=err instanceof TypeError?'Sin conexión. Revisa tu internet.':err.message}
+ finally{b.disabled=false}
+});
+$('salir').onclick=()=>salir();
+const refrescar=()=>{if(!document.hidden&&!$('panel').hidden)cargar().catch(()=>{})};
+document.addEventListener('visibilitychange',refrescar);
+setInterval(refrescar,60000);
+
+$('usuario').value=ADMIN_EMAIL;
+(async()=>{
+ if(!FIREBASE.apiKey||!FIREBASE.databaseURL){aviso('El panel todavía no está conectado a la base de datos.');return}
+ try{(await token())?await abrir():mostrar(false)}
+ catch(e){aviso('Sin conexión. Revisa tu internet y recarga la página.')}
+})();
+</script>
+</body>
+</html>
